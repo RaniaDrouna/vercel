@@ -20,6 +20,14 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion, useInView, useMotionValue, useSpring } from "framer-motion";
 
+// Images are imported so Vite includes them in the production build (needed for Vercel).
+// If "@/assets/..." does not resolve in your project, use a relative path instead,
+// e.g. "../assets/12_32_17.png" (when this file is in client/src/pages/).
+import logo from "@/assets/12_32_17.png";
+import gallery1 from "@/assets/20200106_085605.jpg";
+import gallery2 from "@/assets/20200105_153056.jpg";
+import gallery3 from "@/assets/20200105_153651.jpg";
+
 type Lang = "en" | "fr" | "es";
 
 const copy = {
@@ -64,9 +72,9 @@ const storageSites = [
   { number: "03", name: "Ryad Conteneur", place: ["Public Bonded Customs Warehouse", "Entrepôt Public Sous Douane", "Almacén Público bajo Aduana"], text: ["A flexible footprint for containerized, project and free-storage needs, including a dedicated open area for equipment.", "Une implantation flexible pour les besoins conteneurisés, projets et stockage libre, avec une zone ouverte dédiée aux équipements.", "Un espacio flexible para cargas contenerizadas, proyectos y almacenamiento libre, con una zona abierta dedicada a equipos."], stats: [["11,000 m² bonded", "53,000 m² free"], ["11 000 m² sous douane", "53 000 m² libre"], ["11.000 m² bajo aduana", "53.000 m² libre"]] },
 ];
 const facilityGallery = [
-  { src: "src/assets/20200106_085605.jpg", title: [""], location: [""], caption: [""] },
-  { src: "src/assets/20200105_153056.jpg", title: [""], location: [""], caption: [""] },
-  { src: "src/assets/20200105_153651.jpg", title: [""], location: [""], caption: [""] },
+  { src: gallery1, title: [""], location: [""], caption: [""] },
+  { src: gallery2, title: [""], location: [""], caption: [""] },
+  { src: gallery3, title: [""], location: [""], caption: [""] },
 ];
 
 const clients = [["TCT", ["TransComa · Spain", "TransComa · Espagne", "TransComa · España"]], ["SHINEKOO", ["China", "Chine", "China"]], ["COMBILINE", ["Siamar · Italy", "Siamar · Italie", "Siamar · Italia"]], ["AMASS", ["Multinational", "Multinationale", "Multinacional"]], ["SOPHIMEX", ["France", "France", "Francia"]], ["ECULINE", ["Multinational", "Multinationale", "Multinacional"]], ["PRESTALOGIS", ["Algeria", "Algérie", "Argelia"]], ["AVION", ["AIC · Algeria", "AIC · Algérie", "AIC · Argelia"]], ["SAIDAL", ["Pharmaceutical", "Pharmaceutique", "Farmacéutica"]], ["KCA DEUTAG", ["Multinational", "Multinationale", "Multinacional"]], ["EPG", ["Multinational", "Multinationale", "Multinacional"]], ["PVD", ["Multinational", "Multinationale", "Multinacional"]], ["GENISURV", ["Algeria", "Algérie", "Argelia"]], ["NEW REST", ["Algeria", "Algérie", "Argelia"]], ["COMSA", ["Spain", "Espagne", "España"]]];
@@ -105,7 +113,7 @@ const services = [
 ];
 const people = [{ initials: "AD", name: "Abdelkader DJABI", role: ["General Manager", "Directeur général", "Director general"], phone: "0770 324 144", email: "k.djabi@alaridjgroup.com" }, { initials: "IB", name: "Islem BRIHOUM", role: ["Sales Manager", "Responsable commercial", "Responsable comercial"], phone: "0770 747 208", email: "commercial@alaridjgroup.com" }, { initials: "HA", name: "Houssem ADOUANE", role: ["Import / Export Coordinator", "Coordinateur Import / Export", "Coordinador de Importación / Exportación"], phone: "0770 747 206", email: "logistique@alaridjgroup.com" }];
 
-function LogoLockup({ text: _text }: { text: string }) { return <span className="logo-slot logo-image-slot"><img className="brand-logo" src="src/assets/12_32_17.png" alt="Al-Aridj — Entrepôt sous douane" /></span>; }
+function LogoLockup({ text: _text }: { text: string }) { return <span className="logo-slot logo-image-slot"><img className="brand-logo" src={logo} alt="Al-Aridj — Entrepôt sous douane" /></span>; }
 function scrollToId(id: string) { document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }); }
 
 function CountUp({ to, suffix = "", padStart = 0 }: { to: number; suffix?: string; padStart?: number }) {
